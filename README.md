@@ -4,6 +4,46 @@ A machine learning project that classifies credit card transactions as fraudulen
 
 Built by **Safwan Zahid** and **Jorge Vasquez**.
 
+## Project Overview
+
+**Problem.** Card fraud is rare compared with normal spending: in this dataset only about 9% of transactions are fraudulent. A model can score over 90% accuracy by predicting "not fraud" every time while catching no fraud at all. The challenge is to catch as much fraud as possible without flagging too many legitimate purchases.
+
+**Goal.** Build and compare classifiers that predict whether a transaction is fraudulent from simple behavioral signals: how far from home it happened, how its price compares with the cardholder's usual spending, and whether it was online or used a chip or PIN.
+
+**What this project does:**
+
+- Explores the data to understand the class imbalance and which features relate most to fraud.
+- Handles the imbalance with **SMOTE**, which creates synthetic fraud examples for training only, so the test set still reflects real conditions.
+- Trains three different kinds of models: a margin-based **SVM**, a rule-based **Decision Tree**, and an ensemble **Random Forest**.
+- Evaluates them with metrics suited to imbalanced data (precision, recall, F1, ROC AUC and precision-recall curves), not just accuracy.
+- Lowers the decision threshold to 0.4, because missing a fraud usually costs more than reviewing a false alarm.
+
+**Outcome.** The Random Forest performed best, catching 1,740 of 1,741 fraudulent test transactions with no false alarms. See [Results](#results).
+
+## Pipeline
+
+```mermaid
+flowchart TD
+    A[("Kaggle dataset<br/>1,000,000 transactions")] --> B["Random sample<br/>100,000 transactions"]
+    B --> C["Exploratory analysis<br/>class balance · missing values · correlations"]
+    B --> D{"Stratified 80/20 split"}
+    D -->|80%| E["Training data<br/>80,000 rows · 8.7% fraud"]
+    D -->|20%| F["Test set, held out<br/>20,000 rows · 1,741 fraud"]
+    E --> G["StandardScaler<br/>fit on training data only"]
+    G -.->|"same scaling applied"| F
+    G --> H["SMOTE oversampling<br/>146,076 rows · 50% fraud"]
+    H --> I{"80/20 split"}
+    I --> J["Model training<br/>116,860 rows"]
+    I --> K["Validation<br/>29,216 rows"]
+    J --> L["SVM (RBF, calibrated)"]
+    J --> M["Decision Tree"]
+    J --> N["Random Forest"]
+    L & M & N --> O["Predict fraud probability<br/>on the test set"]
+    F --> O
+    O --> P["Threshold 0.4"]
+    P --> Q["Evaluation<br/>classification report · confusion matrix<br/>ROC curve · precision-recall curve"]
+```
+
 ## Dataset
 
 [Credit Card Fraud dataset on Kaggle](https://www.kaggle.com/datasets/dhanushnarayananr/credit-card-fraud) (`card_transdata.csv`).
