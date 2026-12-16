@@ -2,7 +2,7 @@
 
 A machine learning project that classifies credit card transactions as fraudulent or legitimate, comparing three models: **Support Vector Machine (RBF kernel)**, **Decision Tree**, and **Random Forest**.
 
-Built by **Safwan Zahid** and **Jorge Vasquez** (Group 9).
+Built by **Safwan Zahid** and **Jorge Vasquez**.
 
 ## Dataset
 
