@@ -1,0 +1,12 @@
+# Dataset (download from Kaggle instead)
+*.csv
+data/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
